@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXAWEB Technologies | Professional Web Solutions</title>
+    <style>
+        :root {
+            --primary-blue: #0076CE;
+            --dark-blue: #001F54;
+            --light-blue: #00AAFF;
+            --google-red: #EA4335;
+            --google-yellow: #FBBC05;
+            --google-green: #34A853;
+            --text-color: #334155;
+            --bg-light: #F8FAFC;
+            --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Logo SVG */
+        .logo-svg {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            margin-left: 10px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #fdfdfd 0%, #eef2f7 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-blue);
+        }
+
+        /* Google Photos Inspired Gallery */
+        .gallery-section {
+            padding: 60px 0;
+            background: var(--white);
+        }
+
+        .gallery-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .google-photos-icon {
+            display: flex;
+            width: 40px;
+            height: 40px;
+            position: relative;
+        }
+
+        .gp-blade {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 10px 10px 0 10px;
+        }
+
+        .gp-1 { background: var(--google-red); top: 0; left: 0; transform: rotate(0deg); }
+        .gp-2 { background: var(--google-yellow); top: 0; right: 0; transform: rotate(90deg); }
+        .gp-3 { background: var(--google-green); bottom: 0; right: 0; transform: rotate(180deg); }
+        .gp-4 { background: var(--primary-blue); bottom: 0; left: 0; transform: rotate(270deg); }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-auto-rows: 200px;
+            gap: 15px;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #eee;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.02);
+            z-index: 2;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 15px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .photo-item:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        /* Services with Google Integration */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 15px;
+            border-bottom: 4px solid var(--primary-blue);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Pricing */
+        .pricing-section {
+            padding: 80px 0;
+            background: #f1f5f9;
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .price-card:hover { transform: translateY(-5px); }
+        .price-card.featured { border: 2px solid var(--primary-blue); transform: scale(1.05); }
+
+        /* Contact Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            padding: 80px 0;
+        }
+
+        .info-panel {
+            background: var(--dark-blue);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .form-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-flex, .contact-container { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#">
+                <svg class="logo-svg" viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#003366" />
+                            <stop offset="100%" style="stop-color:#00AAFF" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M40 115 C 40 115, 60 30, 130 30 C 180 30, 190 120, 240 120 C 290 120, 310 40, 310 40" stroke="url(#g)" stroke-width="30" fill="none" stroke-linecap="round"/>
+                    <rect x="205" y="30" width="55" height="80" rx="6" fill="url(#g)"/>
+                    <text x="320" y="90" font-family="Arial Black" font-size="72" fill="#001F54">NEXAWEB</text>
+                    <text x="324" y="125" font-family="Arial" font-size="32" fill="#00AAFF" letter-spacing="9">TECHNOLOGIES</text>
+                </svg>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div style="display:flex; align-items:center;">
+                <a href="https://wa.me/254719477081" target="_blank" class="btn btn-whatsapp">📱 WhatsApp</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Digital Brilliance by<br><span>NEXAWEB Technologies</span></h1>
+        <p>Your global partner for web development, cloud integrations, and expert visual storytelling.</p>
+        <a href="#contact" class="btn btn-primary">Start Your Project</a>
+    </div>
+</section>
+
+<!-- Google Photos Inspired Portfolio -->
+<section id="gallery" class="gallery-section">
+    <div class="container">
+        <div class="gallery-header">
+            <div class="google-photos-icon">
+                <div class="gp-blade gp-1"></div>
+                <div class="gp-blade gp-2"></div>
+                <div class="gp-blade gp-3"></div>
+                <div class="gp-blade gp-4"></div>
+            </div>
+            <h2>Project Showcase Gallery</h2>
+        </div>
+        <div class="photo-grid">
+            <div class="photo-item">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=60" alt="Work 1">
+                <div class="photo-overlay">Corporate Dashboard Design</div>
+            </div>
+            <div class="photo-item">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=500&q=60" alt="Work 2">
+                <div class="photo-overlay">E-commerce UI/UX</div>
+            </div>
+            <div class="photo-item">
+                <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=500&q=60" alt="Work 3">
+                <div class="photo-overlay">Mobile App Development</div>
+            </div>
+            <div class="photo-item">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=500&q=60" alt="Work 4">
+                <div class="photo-overlay">Tech Landing Page</div>
+            </div>
+            <div class="photo-item">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=500&q=60" alt="Work 5">
+                <div class="photo-overlay">Custom Software Solutions</div>
+            </div>
+            <div class="photo-item">
+                <img src="https://images.unsplash.com/photo-1454165833767-027ffea9e778?auto=format&fit=crop&w=500&q=60" alt="Work 6">
+                <div class="photo-overlay">SEO & Marketing Strategy</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="section-padding" style="background: #f8fafc;">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Core Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Web Development</h3>
+                <p>High-speed, responsive websites tailored for international standards and growth.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">☁️</div>
+                <h3>Cloud Integration</h3>
+                <p>Expert integration with Google Cloud, Google Photos API, and automated workflows.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>E-Commerce</h3>
+                <p>Powerful online stores with secure checkout and professional inventory management.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="pricing" class="pricing-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Service Packages</h2>
+        </div>
+        <div class="price-grid">
+            <div class="price-card">
+                <h3>Starter</h3>
+                <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary-blue); margin: 20px 0;">$299</div>
+                <ul style="list-style: none; text-align: left; margin-bottom: 25px;">
+                    <li>✅ 1 Page Landing Site</li>
+                    <li>✅ Mobile Responsive</li>
+                    <li>✅ 7-Day Delivery</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary" onclick="setPkg('Starter Package ($499)')">Choose Starter</a>
+            </div>
+            <div class="price-card featured">
+                <h3>Professional</h3>
+                <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary-blue); margin: 20px 0;">$799</div>
+                <ul style="list-style: none; text-align: left; margin-bottom: 25px;">
+                    <li>✅ 5 Custom Pages</li>
+                    <li>✅ SEO Optimized</li>
+                    <li>✅ 14-Day Delivery</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary" onclick="setPkg('Professional Package ($999)')">Choose Pro</a>
+            </div>
+            <div class="price-card">
+                <h3>Enterprise</h3>
+                <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary-blue); margin: 20px 0;">$1999+</div>
+                <ul style="list-style: none; text-align: left; margin-bottom: 25px;">
+                    <li>✅ Unlimited Pages</li>
+                    <li>✅ Full E-commerce</li>
+                    <li>✅ Priority Support</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary" onclick="setPkg('Enterprise Package ($2499+)')">Choose Enterprise</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="container">
+    <div class="contact-container">
+        <div class="info-panel">
+            <h3>Project Consultation</h3>
+            <p style="margin-bottom: 25px;">Ready to start? Fill the form and we'll receive your request via email.</p>
+            <p>📍 Mtwapa, Kenya (253-80109)</p>
+            <p>✉️ stephenmwangolo@gmail.com</p>
+            <p>📞 +254 719 477 081</p>
+            
+            <div style="margin-top: 30px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px;">
+                <strong>💳 Secure Payments</strong><br>
+                Accepted via PayPal: stephenmwangolo@gmail.com
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3 style="margin-bottom: 20px;">Send a Request</h3>
+            <form id="projectForm" method="POST" data-netlify="true">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="cName" class="form-control" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" id="cEmail" class="form-control" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Package Selected</label>
+                    <select id="cPkg" class="form-control">
+                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="Starter Package ($499)">Starter ($299)</option>
+                        <option value="Professional Package ($999)">Professional ($799)</option>
+                        <option value="Enterprise Package ($2499+)">Enterprise ($1999+)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Project Details</label>
+                    <textarea id="cDetails" class="form-control" rows="5" placeholder="Describe your website needs, pages, and specific features..." required></textarea>
+                </div>
+                <button type="button" onclick="handleMail()" class="btn btn-primary" style="width: 100%; padding: 15px;">Send Inquiry via Email</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 NEXAWEB Technologies | Global Vision. Local Expertise.</p>
+        <p style="opacity: 0.6; font-size: 0.8rem; margin-top: 5px;">Mtwapa, Kenya | PayPal: stephenmwangolo@gmail.com</p>
+    </div>
+</footer>
+
+<script>
+    function setPkg(name) {
+        document.getElementById('cPkg').value = name;
+    }
+
+    function handleMail() {
+        const name = document.getElementById('cName').value;
+        const email = document.getElementById('cEmail').value;
+        const pkg = document.getElementById('cPkg').value;
+        const details = document.getElementById('cDetails').value;
+
+        if (!name || !email || !details) {
+            alert("Please complete all fields.");
+            return;
+        }
+
+        const recipient = "stephenmwangolo@gmail.com";
+        const subject = encodeURIComponent(`NEXAWEB Inquiry: ${pkg}`);
+        const body = encodeURIComponent(
+            `Inquiry From: ${name}\n` +
+            `Client Contact: ${email}\n` +
+            `Package: ${pkg}\n\n` +
+            `Project Description:\n${details}`
+        );
+
+        // Open user's email client with prefilled data
+        window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+        
+        alert("Redirecting to your email app... Please click 'Send' in your mail application to finish!");
+    }
+</script>
+
+</body>
+</html>
